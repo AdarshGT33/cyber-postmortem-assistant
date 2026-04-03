@@ -1,0 +1,74 @@
+{
+  "id": 1,
+  "created_at": "2026-04-03T14:23:42.139926",
+  "raw_notes": "Case ID: CYB-0426-A\nLocation: On-site workstation recovered from breach environment\nSystem Type: Personal workstation (Windows 10)\nStatus: Seized, offline analysis initiated\n\n1. INITIAL OBSERVATIONS\nSystem was powered ON at time of discovery\nScreen locked, but network activity still ongoing\nEthernet cable connected (no WiFi usage detected)\nExternal USB device found plugged in (likely storage device)\nStrong smell of overheating hardware \u2014 system under heavy load recently\n2. SYSTEM STATE SNAPSHOT\nMultiple background processes running, some non-standard / unsigned\nHigh CPU usage (~85%) even in idle-locked state\nSuspicious processes:\nsvchost32.exe (note: not standard naming convention)\nwinupdate_service.exe (fake update service)\ncryptonight_task.dll loaded into memory (possible crypto miner or obfuscation layer)\n3. NETWORK ACTIVITY\nActive outbound connections at time of seizure:\nRepeated pings to foreign IP ranges (Eastern Europe + unknown VPN nodes)\nEncrypted traffic over non-standard ports (likely tunneling)\nEvidence of:\nData exfiltration attempts\nCommand-and-control (C2) beaconing every ~45 seconds\n4. USER ARTIFACTS\nBrowser history partially wiped (classic amateur cleanup move)\nTor browser installed + used recently\nPresence of:\nCredential dumping tools\nSQL injection scripts\nCustom Python scripts (poorly commented, rushed work)\nDesktop contained:\ntargets.txt (list of domains/IPs)\naccess_log_dump.csv\npayload_v3_final_FINAL2.exe (yeah\u2026 naming screams chaos)\n5. FILE SYSTEM ANOMALIES\nHidden directories found:\n/AppData/Roaming/.syscache/\n/ProgramData/drivers_update/\nLarge encrypted archives:\nPossibly stolen data staged before exfiltration\nTimestamp inconsistencies:\nSystem clock manipulated (anti-forensics attempt)\nFiles created \u201cin the future\u201d relative to system logs\n6. MALWARE / TOOLING INDICATORS\nIndicators suggest:\nRemote Access Trojan (RAT)\nPersistence via registry + scheduled tasks\nPossible use of living-off-the-land binaries (LOLBins)\nEvidence of:\nPrivilege escalation attempts (some successful)\nCredential harvesting (LSASS interaction detected)\n7. USB DEVICE (CRITICAL)\nConnected device likely used for:\nPayload delivery OR\nData extraction fallback\nAutorun traces present (though disabled in OS \u2192 bypass suspected)\nContains:\nPortable hacking toolkit\nPrecompiled binaries (multi-target usage)\n8. TIMELINE (ROUGH)\nT-0: Initial compromise (unknown vector, possibly phishing or USB)\nT+10 min: Persistence established\nT+30 min: Privilege escalation\nT+1 hr: Lateral movement attempts (logs indicate scanning)\nT+2 hr: Data aggregation + compression\nT+? : Exfiltration (partial success before interruption)\n9. OPERATOR PROFILE (ROUGH GUESS)\nNot a complete amateur, but definitely sloppy\nSigns of:\nScript kiddie + some custom tweaking\nHeavy reliance on prebuilt tools\nMistakes:\nLeft processes running\nPoor cleanup\nObvious file naming\nWeak obfuscation\n10. IMMEDIATE TAKEAWAYS\nSystem was actively being used as:\nAttack node\nData exfiltration hub\nAttack was:\nOngoing at time of seizure\nNot fully completed\nStrong chance this machine is:\nOne node in a larger network\nNot the origin, just a pivot point\n11. ACTION ITEMS\nFull disk imaging (forensic clone)\nMemory dump analysis (priority \u2014 volatile data goldmine)\nTrace outbound IPs \u2192 identify C2 infrastructure\nAnalyze USB device separately (possible key evidence)\nCorrelate with network logs from compromised environment",
+  "title": "RAT Infection and Data Exfiltration - CYB-0426-A",
+  "severity": "P1",
+  "summary": "A compromised Windows 10 workstation was seized during an active attack, exhibiting signs of a Remote Access Trojan (RAT) deployment, data exfiltration, and ongoing command-and-control communication. The system served as a pivot point within a larger attack network.",
+  "timeline": [
+    {
+      "time": "T-0",
+      "event": "Initial compromise \u2013 unknown vector (phishing/USB) detected."
+    },
+    {
+      "time": "T+10 min",
+      "event": "Persistence established via registry modifications and scheduled tasks."
+    },
+    {
+      "time": "T+30 min",
+      "event": "Privilege escalation achieved."
+    },
+    {
+      "time": "T+1 hr",
+      "event": "Lateral movement scanning initiated."
+    },
+    {
+      "time": "T+2 hr",
+      "event": "Data aggregation and compression occurred."
+    },
+    {
+      "time": "T+? ",
+      "event": "Partial data exfiltration attempted before system seizure."
+    },
+    {
+      "time": "T+? ",
+      "event": "Ongoing C2 beaconing and network activity observed."
+    }
+  ],
+  "root_cause": "Lack of robust endpoint detection and response (EDR) capabilities combined with insufficient process monitoring and anomaly detection allowed a RAT to establish persistence, escalate privileges, and conduct data exfiltration activities.",
+  "contributing_factors": [
+    "Unsigned/non-standard processes (svchost32.exe, winupdate_service.exe, cryptonight_task.dll)",
+    "Weak obfuscation of custom scripts",
+    "Inadequate user awareness training regarding suspicious USB devices",
+    "Insufficient network segmentation"
+  ],
+  "impact": "Potential data breach, ongoing command-and-control communication, and possible compromise of additional systems within the network.",
+  "resolution": "System seized before complete data exfiltration. Forensic investigation initiated to identify the extent of the compromise and disrupt the attack chain.",
+  "action_items": [
+    {
+      "what": "Implement EDR solution with advanced behavioral analysis and process monitoring.",
+      "owner": "Security Operations Team",
+      "priority": "high"
+    },
+    {
+      "what": "Enhance network segmentation to limit lateral movement.",
+      "owner": "Network Engineering Team",
+      "priority": "high"
+    },
+    {
+      "what": "Conduct thorough user awareness training on identifying and reporting suspicious USB devices.",
+      "owner": "Security Awareness Training Team",
+      "priority": "high"
+    },
+    {
+      "what": "Perform forensic analysis of the seized workstation, including full disk imaging, memory dump analysis, and USB device investigation.",
+      "owner": "Incident Response Team",
+      "priority": "high"
+    }
+  ],
+  "lessons_learned": [
+    "The system's reliance on prebuilt tools and poor naming conventions contributed to the attacker's ability to evade detection.",
+    "The compromised system's clock manipulation demonstrates the importance of validating system time sources.",
+    "The presence of credential dumping tools highlights the need for stronger credential management practices."
+  ]
+}
